@@ -1,0 +1,507 @@
+<!doctype html>
+<html lang="zh-CN" data-type="software" data-radius="soft" data-buttons="solid">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="page-type" content="software">
+<meta name="site-kind" content="software">
+<meta name="theme-color" content="#02182e">
+<title>林知远 · 视觉设计师</title>
+<meta name="description" content="林知远的作品集与项目实践。虚构人物与作品示例。">
+<meta property="og:title" content="林知远 · 视觉设计师">
+<meta property="og:type" content="website">
+<meta property="og:description" content="海洋主题个人作品集模板，展示设计、影像和交互案例。">
+<meta property="og:image" content="preview.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/svg+xml" href="art/wave.svg">
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<link rel="preload" as="image" href="media/poster.webp" fetchpriority="high">
+<link rel="preload" as="image" href="media/seek.webp">
+<link rel="stylesheet" href="ocean.css">
+<link rel="stylesheet" href="underwater.css">
+<link rel="stylesheet" href="profile.css">
+<link rel="preload" href="art/pinyon.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="portfolio.css?v=contact-pair">
+<link rel="stylesheet" href="art/orbit-gallery.css?v=3">
+<script defer src="art/orbit-gallery.js?v=3"></script>
+<link rel="stylesheet" href="dialogs.css">
+<link rel="stylesheet" href="photos.css?v=2">
+</head>
+<body>
+<!-- Immersive photo hero · blue-black-cornflower · wave arc · custom WebGL depth scene -->
+<header class="nav">
+  <div class="wrap">
+    <a class="skip-link" href="#dive">跳至下潜控制</a>
+    <a class="wordmark" href="#top" aria-label="LIN，返回首页">
+      <svg viewBox="0 0 44 44" width="44" height="44" aria-hidden="true">
+        <clipPath id="round"><circle cx="22" cy="22" r="20"/></clipPath>
+        <g clip-path="url(#round)" fill="none" stroke="currentColor" stroke-width="2.1">
+          <path d="M2 18Q8 2 22 2.8T42 19" />
+          <path d="M0 17Q8 10 19 16T44 15 M0 23Q8 16 19 22T44 21 M0 29Q8 22 19 28T44 27 M0 35Q8 28 19 34T44 33 M0 41Q8 34 19 40T44 39" />
+        </g>
+      </svg>
+      <span>LIN</span>
+    </a>
+    <nav class="chapters" aria-label="网站导航">
+      <button aria-current="location">首页</button>
+      <button>关于我</button>
+      <button>作品集</button>
+      <button>工作经历</button>
+      <button>联系方式</button>
+    </nav>
+    <nav aria-label="显示与声音设置">
+      
+      <button type="button" id="sky" aria-label="切换到夜晚" title="切换到夜晚">
+        <svg viewBox="0 0 24 24" width="23" height="23" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+          <g class="moon-icon"><path d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><path d="M17 2.5v6m-3-3h6M21 9v2m-1-1h2"/></g>
+          <g class="sun-icon"><circle cx="12" cy="12" r="4.5"/><path d="M12 1v3m0 16v3M1 12h3m16 0h3M4.2 4.2l2.1 2.1m11.4 11.4 2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1"/></g>
+        </svg>
+      </button>
+      <button type="button" class="sound" aria-label="开启海洋环境音" aria-pressed="false">
+        <span class="levels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <span class="sound-text">音效 · 关</span>
+      </button>
+      <button type="button" class="menu-toggle" aria-label="打开网站目录" aria-controls="chart" aria-expanded="false"><span></span><span></span></button>
+    </nav>
+  </div>
+</header>
+<main id="top">
+  <section class="hero hero--photo" data-enter data-calm="top" data-box="none" aria-labelledby="title">
+    <div class="horizon" aria-hidden="true"><div class="idle-plate">
+      <img class="hero__bg" src="media/poster.webp" width="1920" height="1080" alt="" fetchpriority="high">
+      <video id="idle-film" muted loop playsinline preload="auto" disablepictureinpicture poster="media/poster.webp" src="media/surface.mp4"></video>
+      <div id="night-plate">
+        <img width="1920" height="1080" alt="" src="media/moon.webp">
+        <video id="moon-film" muted loop playsinline preload="none" disablepictureinpicture poster="media/moon.webp" src="media/moon.mp4"></video>
+      </div></div>
+    </div>
+    <div class="idle-light" aria-hidden="true"></div>
+    <canvas id="sea" role="img" aria-label="朝阳在海平线上方，海鸟飞过金色的波光。"></canvas>
+    <div class="tint" aria-hidden="true"></div>
+    <div class="wrap">
+      <div class="hero-text">
+        <div class="hero__text">
+          <h1 id="title">
+            <span class="hero__lead">视觉设计师<i></i><span lang="en">Visual Design</span></span>
+            <span class="identity">
+              <span class="nameplate">林知远</span>
+              <span lang="en">Zhiyuan<br> Lin</span>
+            </span>
+          </h1>
+          <p class="intro">在海边长大，喜欢观察光和颜色。<br>把日常的发现，画进每一幅作品里。</p>
+          <div class="cta">
+            <button type="button" class="pill begin">查看作品集<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 12h17m-7-7 7 7-7 7"/></svg></button>
+            <button type="button" class="pill more" data-open="guide" aria-haspopup="dialog">浏览指南</button>
+          </div>
+        </div>
+      </div>
+      <div id="folio">
+        <article class="spread folio-profile" inert aria-labelledby="about-title">
+          <figure class="bio-photo">
+            <img src="art/about.png" alt="林知远的虚构人物插画" width="1086" height="1448" decoding="async">
+          </figure>
+          <section class="identity-note">
+            <h2 class="pen" id="about-title" lang="en">About Me</h2>
+            <button class="see-projects" data-chapter="2">查看作品集 <span aria-hidden="true">↓</span></button>
+            <div class="name-note"><strong>林知远</strong><span>视觉设计师</span></div>
+            <p>我学的是视觉传达，平时为展览和城市活动做设计。出门总带一本小速写本，记下街角的招牌、海边的光，还有值得画下来的小事。</p>
+          </section>
+          <div class="track-record">
+            <div><small>2019 – 2023</small><strong>晴屿艺术学院</strong><p>视觉传达 · 本科</p></div>
+            <div><small>2025 – 至今</small><strong>潮汐线视觉工作室</strong><p>视觉设计 · 品牌方向</p></div>
+          </div>
+          <section class="kit">
+            <h3 class="pen" aria-label="常用软件" lang="en">Software</h3>
+            <div class="kit-icons">
+              <img src="art/premiere.svg" title="Premiere Pro" alt="Premiere Pro">
+              <img src="art/after-effects.svg" title="After Effects" alt="After Effects">
+              <img src="art/midjourney.svg" title="Midjourney" alt="Midjourney">
+              <img src="art/openai.svg" title="ChatGPT" alt="ChatGPT">
+              <img src="art/gemini.svg" title="Gemini" alt="Gemini">
+              <img src="art/codex.svg" title="Codex" alt="Codex">
+            </div>
+          </section>
+          <section class="areas">
+            <h3 class="pen" aria-label="足迹">Footprints</h3>
+            <div class="city-labels">
+              <span style="left:12.91%;top:18.75%;rotate:-10deg">云湾</span>
+              <span style="left:37.91%;top:14.06%;rotate:8deg">星浦</span>
+              <span style="left:61.26%;top:17.71%;rotate:-7deg">青屿</span>
+              <span style="left:84.62%;top:16.15%;rotate:7deg">白港</span>
+              <span style="left:11.54%;top:51.56%;rotate:6deg">雾森</span>
+              <span style="left:41.48%;top:47.40%;rotate:-7deg">北岚</span>
+              <span style="left:71.43%;top:48.44%;rotate:5deg">南溪</span>
+              <span style="left:89.84%;top:48.96%;rotate:-12deg">汐城</span>
+              <span style="left:11.54%;top:80.21%;rotate:-7deg">风铃湾</span>
+              <span style="left:37.64%;top:79.69%;rotate:5deg">初岛</span>
+              <span style="left:64.01%;top:79.69%;rotate:-9deg">澄湖</span>
+              <span style="left:86.54%;top:79.69%;rotate:9deg">月川</span>
+            </div>
+          </section>
+          <section class="abilities">
+            <h3 class="pen" aria-label="个人爱好" lang="en">Hobbies</h3>
+            <ul><li>速写</li><li>帆船</li><li>园艺</li><li>阅读</li><li>陶艺</li></ul>
+          </section>
+        </article>
+        <article class="spread folio-index" aria-labelledby="works-title" inert>
+          <div class="index-rule" aria-hidden="true"></div>
+          <h2 class="index-title" id="works-title" aria-label="作品集目录" lang="en"><span>Table</span><em>of</em><span>Contents</span><i aria-hidden="true">✦ ✧ ✦</i></h2>
+          <p class="collection-label">作品集</p>
+          <div class="file-list">
+            <div class="folder f1">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="设计类文件夹" aria-expanded="false" aria-controls="papers-designs">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-designs" data-open="designs" aria-label="查看设计类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet" data-photo="1"><img src="art/design-2.svg" alt=""></span><span class="folder-sheet" data-photo="2"><img src="art/design-3.svg" alt=""></span><span class="folder-sheet" data-photo="0"><img src="art/design-1.svg" alt=""></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="designs" aria-haspopup="dialog">01. 设计类</button>
+            </div>
+            <div class="folder f2">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="开发类文件夹" aria-expanded="false" aria-controls="papers-reelbook">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-reelbook" data-open="reelbook" aria-label="查看开发类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet"></span><span class="folder-sheet"></span><span class="folder-sheet"><span>查看 ↗</span></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="reelbook" aria-haspopup="dialog">02. 开发类</button>
+            </div>
+            <div class="folder f3">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="内容类文件夹" aria-expanded="false" aria-controls="papers-promptbook">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-promptbook" data-open="promptbook" aria-label="查看内容类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet"></span><span class="folder-sheet"></span><span class="folder-sheet"><span>查看 ↗</span></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="promptbook" aria-haspopup="dialog">03. 内容类</button>
+            </div>
+            <div class="folder f4">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="视频类文件夹" aria-expanded="false" aria-controls="papers-coverbook">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-coverbook" data-open="coverbook" aria-label="查看视频类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet"></span><span class="folder-sheet"></span><span class="folder-sheet"></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="coverbook" aria-haspopup="dialog">04. 视频类</button>
+            </div>
+            <div class="folder f5">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="摄影类文件夹" aria-expanded="false" aria-controls="papers-photos">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-photos" data-open="photos" aria-label="查看摄影类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet" data-photo="6"><img src="art/photo-7.jpg" alt=""></span><span class="folder-sheet" data-photo="2"><img src="art/photo-3.jpg" alt=""></span><span class="folder-sheet" data-photo="0"><img src="art/photo-1.jpg" alt=""></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="photos" aria-haspopup="dialog">05. 摄影类</button>
+            </div>
+            <div class="folder f6">
+              <div class="folder-art">
+                <button type="button" class="folder-toggle" aria-label="竞赛类文件夹" aria-expanded="false" aria-controls="papers-channelbook">
+                  <span class="folder-front"></span><span class="folder-front right"></span>
+                </button>
+                <button type="button" class="papers" id="papers-channelbook" data-open="channelbook" aria-label="查看竞赛类" aria-haspopup="dialog" inert>
+                  <span class="folder-sheet"></span><span class="folder-sheet"></span><span class="folder-sheet"><span>查看 ↗</span></span>
+                </button>
+              </div>
+              <button type="button" class="caption" data-open="channelbook" aria-haspopup="dialog">06. 竞赛类</button>
+            </div>
+          </div>
+        </article>
+      </div>
+      <article class="spread closing experience" aria-labelledby="work-title" inert>
+        <div class="work-sign">
+          <h2 id="work-title" class="flourish" aria-label="工作经历">
+            <span class="script-lines" lang="en" aria-hidden="true">
+              <span>Work</span>
+              <span>Experience</span>
+              <i class="little-stars">✦ ✧ ✦</i>
+            </span>
+            <span class="chapter-name">工作经历</span>
+          </h2>
+        </div>
+        <div class="role-note">
+        <section>
+          <p class="role-date"><span aria-hidden="true">✦</span><time datetime="2025-04">2025.04</time> — 至今</p>
+          <h3>视觉设计师 <span>品牌设计</span></h3>
+          <p class="employer">潮汐线视觉工作室</p>
+          <p class="job-story">为海岸艺术节设计主视觉，从渔网和浪花中提取图形，延伸到街头海报、导览地图和线上宣传素材。</p>
+          <button type="button" class="case-text" data-open="channelbook" aria-haspopup="dialog">看一组分平台发布示例 <span aria-hidden="true">↗</span></button>
+        </section>
+        <section class="past-job">
+          <p class="role-date"><span aria-hidden="true">✦</span><time datetime="2023-07">2023.07</time> — <time datetime="2025-04">2025.04</time></p>
+          <h3>设计助理 <span>出版设计</span></h3>
+          <p class="employer">纸帆文化创意社</p>
+          <p class="job-story">参与城市观察系列手册的编排，整理插画和地图，根据读者试读反馈调整目录、字号和路线标识。</p>
+        </section>
+        </div>
+        <dl class="results" aria-label="设计成果示例"><div class="results-label" aria-hidden="true">设计成果示例</div>
+          <div><dt>活动海报</dt><dd>36<span>张</span><sup>+</sup></dd></div>
+          <div><dt>品牌项目</dt><dd>8<sup>+</sup></dd></div>
+          <div><dt>展览手册</dt><dd>12<span>册</span></dd></div>
+        </dl>
+      </article>
+      <article class="spread closing contact-scene" aria-labelledby="contact-title" inert>
+        <h2 class="flourish" id="contact-title" aria-label="联系方式">
+          <span class="script-lines" lang="en" aria-hidden="true">
+            <span>Get</span><span>Touch</span><em>in</em>
+            <i class="little-stars">✦ ✧ ✦</i>
+          </span>
+          <span class="chapter-name">联系方式</span>
+        </h2>
+        <div class="reach">
+          <p class="byline">林知远 <span aria-hidden="true">✧</span> 视觉设计师</p>
+          <div class="method">
+<button class="method-main" type="button" data-duplicate>
+<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11 15H8l-4 2 1-3C-2 7 9 0 15 6l1 2"/><path d="M21 18l1 3-4-1c-10 1-10-12 0-10 5 1 6 5 3 8Z"/><path d="M7 8h.1M11 8h.1M15 14h.1M19 14h.1" stroke-width="2.3"/></svg>
+<span><small>微信联系<em>示例账号</em></small><strong>DEMO · 0000</strong></span>
+</button>
+<button type="button" data-duplicate class="duplicate" aria-label="复制微信示例"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/></svg><span aria-live="polite">复制</span></button>
+</div>
+<div class="method">
+<a class="method-main" href="mailto:lin@example.com">
+<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="m3 7 9 6 9-6"/></svg>
+<span><small>邮箱联系<em>示例邮箱</em></small><strong>lin@example.com</strong></span>
+</a>
+<button type="button" data-duplicate class="duplicate" aria-label="复制邮箱地址"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M5 16H4V3h12v2"/></svg><span aria-live="polite">复制</span></button>
+</div>
+
+        </div>
+      </article>
+      <div class="instruments">
+        <label class="depth" for="sounder">
+          <span class="reading"><span id="meters">0</span><span class="unit">m</span></span>
+          <span class="zone" aria-live="off"><span id="place">海平面</span><span id="place-en" lang="en">Surface</span></span>
+        </label>
+        <button type="button" id="dive" aria-label="滚动下潜" class="btn btn--primary">
+          <svg class="mouse" width="20" height="30" viewBox="0 0 20 30" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><rect x="1.5" y="1.5" width="17" height="27" rx="8.5"/><path stroke-linecap="round" stroke-width="2" d="M10 8v4"/></svg>
+          <svg class="rise" width="24" height="30" viewBox="0 0 24 30" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M12 26V4M3 13l9-9 9 9"/></svg>
+          <span>滚动下潜</span>
+          <svg class="down" width="14" height="9" viewBox="0 0 14 9" fill="none" stroke="currentColor" stroke-width="1.4" aria-hidden="true"><path d="M1 1l6 6 6-6"/></svg>
+        </button>
+        <div class="actions">
+          
+          <button type="button" id="clear" title="隐藏文字，只看海景" aria-label="隐藏文字，只看海景" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.5" aria-hidden="true"><path d="M1.5 12Q12-4 22.5 12Q12 28 1.5 12Z"/><circle cx="12" cy="12" r="3.5"/><path class="slash" d="M3 3 21 21"/></svg>
+          </button>
+          <button type="button" id="expand" aria-label="进入全屏" title="进入全屏">
+            <svg viewBox="0 0 24 24" width="23" height="23" stroke="currentColor" fill="none" stroke-width="1.55" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path class="out" d="M9 3H3v6m12-6h6v6M3 15v6h6m12-6v6h-6"/>
+              <path class="in" d="M3 9h6V3m6 0v6h6M9 21v-6H3m12 6v-6h6"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="rail" title="拖动调节下潜深度">
+        <div class="scale" aria-hidden="true"></div>
+        <i class="pointer" aria-hidden="true"></i>
+        <input type="range" id="sounder" aria-label="下潜深度" aria-valuetext="海平面，0 米" min="0" max="4000" value="0" step="1">
+      </div>
+    </div>
+  </section>
+</main>
+<dialog id="chart" aria-labelledby="chart-title">
+  <div class="modal-bar"><span><b>LIN</b> 网站导航</span><button type="button" aria-label="关闭网站目录" id="close"><span></span><span></span></button></div>
+  <div class="directory">
+    <h2 id="chart-title">网站目录</h2>
+    <nav aria-label="选择网页章节"></nav>
+    <div class="settings">
+      <p>滚动鼠标或上下滑动，控制下潜深度。<br><small>海面、入水和深海图像由 AI 生成</small></p>
+      <button type="button" class="screen">沉浸看海</button>
+      <button type="button" id="motion" aria-pressed="false">暂停环境动画</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="tide" class="detail" aria-labelledby="tide-title">
+  <div class="modal-bar"><span><b>LIN</b> 01　/　设计类</span><button class="dismiss" aria-label="关闭运动打卡原型" autofocus><span></span><span></span></button></div>
+  <div class="case">
+    <div>
+      
+      <h2 id="tide-title">运动打卡原型</h2>
+      <h3>今天练什么？上次练到哪了？</h3>
+      <p>我把这两个问题放进同一条操作路径。打开当天的计划，从动作库查看动作，练完直接打卡，下次打开就能接着练。</p>
+      <h3>怎样测试原型？</h3>
+      <p>这是一份交互原型示例。可以邀请几位体验者试用，观察他们在哪一步停下来，再修改流程。</p>
+      <button class="next" data-switch="glow">图文写作示例 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="sample">
+      <p class="sample-label">打卡演示　/　徒手训练</p>
+      <h3>今日计划 <output id="count" aria-live="polite">2 / 3</output></h3>
+      <progress value="2" max="3" aria-label="完成的训练动作"></progress>
+      <label><input type="checkbox" checked>深蹲 <small>12 次</small></label>
+      <label><input type="checkbox" checked>俯卧撑 <small>8 次</small></label>
+      <label><input type="checkbox">平板支撑 <small>30 秒</small></label>
+      <p id="observation-status" role="status">还剩 1 个动作</p>
+    </div>
+  </div>
+</dialog>
+<dialog id="glow" class="detail" aria-labelledby="glow-title">
+  <div class="modal-bar"><span><b>LIN</b> 03　/　内容类</span><button class="dismiss" aria-label="关闭图文写作示例" autofocus><span></span><span></span></button></div>
+  <div class="case">
+    <div>
+      
+      <div class="writing-links"><span>小红书助手</span><button type="button" data-switch="scriptbook">短视频脚本 ↗</button></div><h2 id="glow-title">图文写作示例</h2>
+      <h3>一篇笔记，要从头写几次？</h3>
+      <p>过去我写完正文，还得把同一份素材再讲给标题和封面工具听。我把这几步串起来，让它们共用一份选题说明。</p>
+      <h3>从一个场景开始</h3>
+      <p>给出目标读者和使用场景，Skill 会挖掘选题，再起草标题、正文和封面提示词。我负责选角度、核实细节，补上自己的体验。</p>
+      <button class="next" data-switch="tide">运动打卡原型 <span aria-hidden="true">→</span></button>
+    </div>
+    <div class="sample">
+      <p class="sample-label">输出示例　/　小红书笔记</p>
+      <h3>下班后在家练，怎么坚持？</h3>
+      <div class="choices" role="group" aria-label="查看笔记不同部分">
+        <button aria-pressed="true">选题</button><button aria-pressed="false">标题</button><button aria-pressed="false">正文</button><button aria-pressed="false">封面</button>
+      </div>
+      <div class="examples" aria-live="polite">
+        <p>写给下班后想居家锻炼、却总在挑视频的人。用一张能打勾的清单，展示怎样提前决定今晚练什么。</p>
+        <p hidden>下班不想动，我把健身计划改成了 3 个勾</p>
+        <p hidden>以前我回家先刷半小时训练视频，选完就不想练了。现在我出门前就把三个动作写好。晚上摊开垫子，做完一个勾一个。今晚还差最后一个勾，你呢？</p>
+        <p hidden>竖版 3:4，傍晚的客厅，窗边铺一张深绿色瑜伽垫，旁边是一张手写训练清单，三个方框已勾选两个。暖色侧光，左上方留白放标题。</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog class="detail paper-detail" id="scriptbook" aria-labelledby="script-title">
+  <div class="modal-bar"><span><b>LIN</b> 03　/　内容类</span><button class="dismiss" aria-label="关闭短视频脚本" autofocus><span></span><span></span></button></div>
+  <div class="file-body">
+    
+    <div class="writing-links"><span>短视频脚本</span><button type="button" data-switch="glow">小红书助手 ↗</button></div><h2 id="script-title">下班后，先打一个勾</h2>
+    <p>20 秒竖屏短片，给回家后想运动又不知道练什么的人。</p>
+    <div class="shots">
+      <div><b>00–04 s</b><div><strong>沙发上的手机</strong><p>手指划过一条条健身视频。旁白「挑了半小时，今天还没开始练。」</p></div></div>
+      <div><b>04–09 s</b><div><strong>清单特写</strong><p>打开运动打卡原型，镜头推近三个动作。旁白「我把要练的动作，提前选好了。」</p></div></div>
+      <div><b>09–16 s</b><div><strong>三个动作，三个切点</strong><p>深蹲、俯卧撑、平板支撑各留一个近景。每次切回手机，都多一个勾。</p></div></div>
+      <div><b>16–20 s</b><div><strong>收起瑜伽垫</strong><p>手机上的进度从 2 / 3 变成 3 / 3，响起一声提示音。字幕「今天，你想先勾掉哪一项？」</p></div></div>
+    </div>
+    <button class="file-go" data-switch="tide">试试训练打卡 ↗</button>
+  </div>
+</dialog>
+<dialog class="detail paper-detail" id="coverbook" aria-labelledby="film-title">
+  <div class="modal-bar"><span><b>LIN</b> 04　/　视频类</span><button class="dismiss" aria-label="关闭视频类" autofocus><span></span><span></span></button></div>
+  <div class="file-body">
+    <h2 id="film-title">视频作品</h2>
+    <video id="portfolio-film" controls playsinline preload="none" poster="media/dive.jpg" src="media/dive.mp4" aria-label="视频作品"><a href="media/dive.mp4">打开视频</a></video>
+    <h2 id="cover-title">同一片海，两个时刻</h2>
+    <p>用本站的海面画面做一组竖版封面。日落版把文字放在云层上，月夜版让出月光落在海面上的位置。</p>
+    <div class="covers">
+      <div><small>OCEAN　/　01</small><b>落日<br>入海</b><em>Afterglow</em></div>
+      <div><small>OCEAN　/　02</small><b>月光<br>浮游</b><em>Moonlight</em></div>
+    </div>
+  </div>
+</dialog>
+<dialog class="detail paper-detail" id="channelbook" aria-labelledby="channel-title">
+  <div class="modal-bar"><span><b>LIN</b> 06　/　竞赛类</span><button class="dismiss" aria-label="关闭平台运营" autofocus><span></span><span></span></button></div>
+  <div class="file-body">
+    
+    <h2 id="channel-title">同一条素材，怎么发三次？</h2>
+    <p>以运动打卡原型为例，我会保留同一次训练的素材，根据读者在不同平台上的习惯重写开头。</p>
+    <div class="shots">
+      <div><b>抖音</b><div><strong>「你挑视频的时间，够练完三个动作了。」</strong><p>开头用刷视频和练完打卡的分屏对比。剪成 20 秒，观察有多少人愿意看完。</p></div></div>
+      <div><b>小红书</b><div><strong>「下班不想动，我把健身计划改成了 3 个勾」</strong><p>首图展示打卡清单，后面三页分别讲动作安排。用收藏和评论判断这份清单是否好用。</p></div></div>
+      <div><b>视频号</b><div><strong>「我给自己做了一个只管今天的运动打卡原型。」</strong><p>从下班回家开始拍，完整演示选动作和打卡。把体验入口放在结尾，收集试用反馈。</p></div></div>
+    </div>
+    <button class="file-go" data-switch="glow">查看小红书笔记示例 ↗</button>
+  </div>
+</dialog>
+<dialog class="detail paper-detail" id="promptbook" aria-labelledby="prompt-title">
+  <div class="modal-bar"><span><b>LIN</b> 03　/　内容类</span><button class="dismiss" aria-label="关闭提示词库" autofocus><span></span><span></span></button></div>
+  <div class="file-body">
+    <h2 id="prompt-title">我的内容工具箱</h2>
+    <p>选择一个任务，复制提示词，把方括号里的内容换成自己的素材。</p>
+    <div class="prompt-tabs" role="group" aria-label="选择提示词">
+      <button aria-pressed="true">找选题</button><button aria-pressed="false">写脚本</button><button aria-pressed="false">做封面</button>
+    </div>
+    <div class="prompt-text" aria-live="polite">
+      <p>读完以下用户评论，挑出三个反复出现的具体问题。每个问题都附上一句原话、一个适合小红书的选题和一个读者今天就能试的办法。如果材料不够，请标明还需了解什么。<br><br>用户评论　[粘贴已去除个人信息的评论]</p>
+      <p hidden>把 [产品功能] 写成一条 20 秒竖屏脚本，观众是 [目标人群]。从一个让人困扰的生活片段开场，中间展示一次完整操作，结尾给出可见的变化。按秒数、镜头、旁白和字幕列出分镜。不要虚构用户或数据。</p>
+      <p hidden>为 [笔记主题] 设计一张 3:4 竖版摄影封面。主角是 [物件]，放在画面右下方。窗外的暖光从左侧照入，背景用低饱和蓝灰色。画面上方留出三分之一干净的标题区，不生成文字和水印。</p>
+    </div>
+    <button class="file-go" id="copy-prompt" aria-live="polite">复制提示词</button> <button class="next" data-switch="glow" style="margin-left:1em">小红书助手与短视频脚本 ↗</button>
+  </div>
+</dialog>
+<dialog class="detail works has-orbit-reel" id="reelbook" aria-labelledby="reel-title">
+  <div class="modal-bar"><span><b>LIN</b> 02　/　开发类</span><button class="dismiss" aria-label="关闭交互转盘" autofocus><span></span><span></span></button></div>
+  <div class="section-head">
+    <h2 id="reel-title">交互转盘</h2>
+    <p><button data-switch="tide">运动打卡原型 ↗</button><button data-switch="glow">图文写作示例 ↗</button></p>
+  </div>
+  <script type="application/json" id="card-data">[
+  ["tide","运动打卡原型","今日训练","2 / 3"],
+  ["glow","图文写作示例","选题挖掘","01"],
+  ["tide","运动打卡原型","动作库","12 次"],
+  ["glow","图文写作示例","笔记标题","02"],
+  ["tide","运动打卡原型","训练计划","15 min"],
+  ["glow","图文写作示例","正文草稿","03"],
+  ["tide","运动打卡原型","打卡记录","7 天"],
+  ["glow","图文写作示例","封面提示词","04"]
+]</script>
+        <div id="project-reel"></div>
+
+</dialog>
+
+
+<dialog id="designs" class="detail" aria-label="设计类作品">
+  <div class="modal-bar"><span><b>LIN</b> 01　/　设计类</span><button class="dismiss" aria-label="关闭设计作品" autofocus><span></span><span></span></button></div>
+  <div class="photo-stage" tabindex="0" aria-label="查看设计图"><img src="art/design-1.svg" alt="晨光"></div>
+  <div class="photo-info"><button aria-label="上一张">‹</button><span aria-live="polite"></span><button aria-label="下一张">›</button></div>
+  <div class="filmstrip"><button aria-label="晨光"><img src="art/design-1.svg" alt=""></button><button aria-label="潮间"><img src="art/design-2.svg" alt=""></button><button aria-label="远航"><img src="art/design-3.svg" alt=""></button><button aria-label="月色"><img src="art/design-4.svg" alt=""></button><button class="zoom-design" aria-pressed="false">放大</button></div>
+</dialog>
+<dialog id="photos" class="detail" aria-label="摄影类相册">
+  <div class="modal-bar"><span><b>LIN</b> 05　/　摄影类</span><button class="dismiss" aria-label="关闭相册" autofocus><span></span><span></span></button></div>
+  <div class="photo-stage"><img src="art/photo-1.jpg" alt="浅海微光"></div>
+  <div class="photo-info"><button aria-label="上一张">‹</button><span aria-live="polite"></span><button aria-label="下一张">›</button></div>
+  <div class="filmstrip"><button aria-label="浅海微光"><img src="art/photo-1.jpg" alt=""></button><button aria-label="夜色初临"><img src="art/photo-2.jpg" alt=""></button><button aria-label="水下光束"><img src="art/photo-3.jpg" alt=""></button><button aria-label="蓝夜"><img src="art/photo-4.jpg" alt=""></button><button aria-label="深潜"><img src="art/photo-5.jpg" alt=""></button><button aria-label="暗流"><img src="art/photo-6.jpg" alt=""></button><button aria-label="深海"><img src="art/photo-7.jpg" alt=""></button></div>
+</dialog>
+<dialog class="detail" id="guide" aria-labelledby="guide-title">
+  <div class="modal-bar"><span><b>LIN</b> 浏览帮助</span><button class="dismiss" aria-label="关闭浏览指南" autofocus><span></span><span></span></button></div>
+  <div class="cv">
+    <h2 id="guide-title">浏览指南</h2>
+    <h3>慢慢下潜</h3>
+    <p>电脑上向下滚动鼠标，手机上向上滑动页面。想回到海面，就沿相反方向操作。</p>
+    <h3>直接跳到一幕</h3>
+    <p>在海面点右上角的月亮或太阳切换昼夜。点右上角目录选章节，也可以按方向键或拖动水下的深度尺。</p>
+    <h3>浏览作品集</h3>
+    <p>鼠标移到蓝色文件夹上，就能看到三张纸展开。点击文件夹、纸张或作品名查看详情。手机上轻触文件夹展开，再点纸张查看。</p>
+    <h3>只看海景</h3>
+    <p>点右下角眼睛隐藏文字，上下滑动或滚动鼠标调整深度。想安静停在一处，可以在目录里暂停环境动画。</p>
+  </div>
+</dialog>
+
+<div id="notice" role="status"></div>
+<img id="descent" hidden alt="" width="770" height="2042" src="art/sunset-reef.webp">
+<img id="nocturne" hidden alt="" width="770" height="2042" src="art/night-reef.webp">
+<img id="fauna" hidden alt="" width="1024" height="640" >
+<script src="art/rig.js"></script>
+<script src="surface.js"></script>
+<script src="life.js"></script>
+<script src="renderer.js"></script>
+<script src="ocean.js?v=contact-1"></script>
+<script src="photos.js?v=2"></script>
+<script>
+document.getElementById('coverbook').addEventListener('close', function () {
+  document.getElementById('portfolio-film').pause();
+  this.scrollTop = 0;
+});
+</script>
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+

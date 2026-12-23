@@ -1,0 +1,28 @@
+:is(#papers-photos,#papers-designs) .folder-sheet{width:66%;height:80%;border:clamp(2px,.25cqw,4px) solid #fff;border-radius:5%;overflow:hidden;background:#fff}
+:is(#papers-photos,#papers-designs) img,.filmstrip img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.open :is(#papers-photos,#papers-designs) .folder-sheet:first-child{transform:translate(-136%,-69%) rotate(-16deg) scale(var(--pop,1))}
+.open :is(#papers-photos,#papers-designs) .folder-sheet:nth-child(2){transform:translate(36%,-69%) rotate(16deg) scale(var(--pop,1))}
+.open :is(#papers-photos,#papers-designs) .folder-sheet:last-child{transform:translate(-50%,-102%) rotate(1deg) scale(var(--pop,1))}
+dialog:is(#photos,#designs).detail{--wide:980px;padding-bottom:16px}
+:is(#photos,#designs) .modal-bar{margin-bottom:14px}
+.photo-stage{height:min(59dvh,65vw);display:flex;justify-content:center;touch-action:pan-y pinch-zoom}
+.photo-stage img{width:100%;height:100%;object-fit:contain}
+.photo-info,.filmstrip{display:flex;align-items:center;justify-content:center;gap:clamp(4px,1vw,12px)}
+.photo-info{margin:5px 0}
+.photo-info button{font:32px/1 Arial;width:44px;color:var(--accent)}
+.photo-info span{font-size:14px;min-width:min(195px,55vw);text-align:center;font-variant-numeric:tabular-nums}
+.filmstrip button{width:min(11%,76px);aspect-ratio:1.35;min-height:0;display:block;border-radius:5px;overflow:hidden;opacity:.65}
+.filmstrip button[aria-pressed=true]{outline:2px solid var(--accent);outline-offset:2px;opacity:1}
+.filmstrip button:hover{opacity:1}
+@media(orientation:portrait){.photo-stage{height:min(56dvh,115vw)}.filmstrip button{aspect-ratio:.76}}
+@media(max-height:650px){.photo-stage{height:calc(88dvh - 218px)}}
+@media(max-height:480px){.filmstrip{display:none}.photo-stage{height:calc(88dvh - 148px)}:is(#photos,#designs) .modal-bar{margin-bottom:5px}dialog:is(#photos,#designs).detail{padding-bottom:0}}
+
+#papers-designs img,#designs .filmstrip img{object-position:center 15%}
+#designs .photo-stage{display:block;overflow:auto;overscroll-behavior:contain;cursor:zoom-in;scrollbar-width:thin}
+#designs .photo-stage img{display:block}
+#designs .photo-stage.enlarged{cursor:zoom-out;touch-action:pan-x pan-y pinch-zoom}
+#designs .enlarged img{width:max(100%,720px);height:auto}
+#designs .zoom-design{width:60px;min-height:42px;aspect-ratio:auto;font-size:14px;color:var(--accent);opacity:1;outline:none}
+#designs .zoom-design:focus-visible{outline:2px solid currentColor}
+@media(max-height:480px){#designs .photo-stage{height:calc(88dvh - 150px)}}
